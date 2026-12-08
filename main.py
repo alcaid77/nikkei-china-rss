@@ -116,6 +116,27 @@ def usable_summary(summary, title=""):
     if summary == title:
         return False
 
+    # 排除日经中文网 RSS 和网页中的固定网站介绍
+    boilerplate_phrases = [
+        "日经中文网官方网站",
+        "日经中文网是日本经济新闻社的中文财经网站",
+        "提供日本、中国、欧美财经金融信息",
+        "日本经济新闻社版权所有",
+        "日經中文網官方網站",
+    ]
+
+    for phrase in boilerplate_phrases:
+        if phrase in summary:
+            return False
+
+    # 排除明显不是文章内容的通用网站介绍
+    if (
+        "日经中文网" in summary
+        and "日本经济新闻社" in summary
+        and len(summary) < 200
+    ):
+        return False
+
     return True
 
 

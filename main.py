@@ -6,44 +6,29 @@ import requests
 import xml.etree.ElementTree as ET
 
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin, urlparse
-from email.utils import format_datetime
+from urllib.parse import urljoin, urlparse, urlunparse, parse_qs, urlencode
+from email.utils import parsedate_to_datetime, format_datetime
 from datetime import datetime, timezone
 from html import unescape
 
 
 # ============================================================
-# 日经中文网：中国栏目 RSS
-# 新方案：直接栏目入口 + AWS 备用入口
+# 日经中文网：官方 RSS 摘要增强版
 # ============================================================
 
-CANONICAL_URL = "https://zh.cn.nikkei.com"
-
-SOURCES = [
-    {
-        "name": "AWS备用入口",
-        "base": "https://elb-cn-nikkei-1177264504.ap-east-1.elb.amazonaws.com",
-        "canonical": "https://zh.cn.nikkei.com",
-    },
-    {
-        "name": "繁体中文",
-        "base": "https://zh.cn.nikkei.com",
-        "canonical": "https://zh.cn.nikkei.com",
-    },
-    {
-        "name": "简体中文",
-        "base": "https://cn.nikkei.com",
-        "canonical": "https://cn.nikkei.com",
-    },
-]
-
-CATEGORY_PATH = "/china.html"
 FEED_FILE = "feed.xml"
 
+# 优先繁体官方 RSS，失败时尝试简体官方 RSS
+RSS_URLS = [
+    "https://zh.cn.nikkei.com/rss.html",
+    "http://zh.cn.nikkei.com/rss.html",
+    "https://cn.nikkei.com/rss.html",
+    "http://cn.nikkei.com/rss.html",
+]
+
 MAX_ITEMS = 30
-MAX_PAGES = 3
-RETRY_TIMES = 2
-REQUEST_DELAY = 1.5
+REQUEST_DELAY = 1.2
+RETRY_TIMES = 3
 
 HEADERS = {
     "User-Agent": (
@@ -52,12 +37,10 @@ HEADERS = {
         "Chrome/132.0.0.0 Safari/537.36"
     ),
     "Accept": (
-        "text/html,application/xhtml+xml,"
-        "application/xml;q=0.9,*/*;q=0.8"
+        "application/rss+xml, application/xml, text/xml, "
+        "text/html;q=0.9, */*;q=0.8"
     ),
-    "Accept-Language": "zh-TW,zh-CN;q=0.9,en;q=0.8",
-    "Cache-Control": "no-cache",
-    "Pragma": "no-cache",
+    "Accept-Language": "zh-TW,zh-CN;q=0.9,en-US;q=0.8",
 }
 
 logging.basicConfig(
@@ -78,314 +61,245 @@ def clean_text(value):
         return ""
 
     value = unescape(str(value))
-    value = re.sub(r"<[^>]+>", " ", value)
+
+    value = BeautifulSoup(
+        value,
+        "html.parser"
+    ).get_text(" ", strip=True)
+
     value = re.sub(r"\s+", " ", value)
 
     return value.strip()
 
 
-def request_page(url, extra_headers=None):
-    headers = extra_headers or {}
+def local_name(tag):
+    return tag.tag.split("}")[-1].lower()
 
+
+def child_text(parent, names):
+    names = [name.lower() for name in names]
+
+    for child in list(parent):
+        if local_name(child) in names:
+            return "".join(child.itertext()).strip()
+
+    return ""
+
+
+def parse_date(value):
+    if not value:
+        return datetime.now(timezone.utc)
+
+    try:
+        dt = parsedate_to_datetime(value)
+
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+
+        return dt.astimezone(timezone.utc)
+
+    except Exception:
+        pass
+
+    try:
+        dt = datetime.fromisoformat(
+            value.replace("Z", "+00:00")
+        )
+
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+
+        return dt.astimezone(timezone.utc)
+
+    except Exception:
+        return datetime.now(timezone.utc)
+
+
+def usable_summary(summary, title=""):
+    summary = clean_text(summary)
+
+    if len(summary) < 25:
+        return False
+
+    if summary == clean_text(title):
+        return False
+
+    if summary.replace(" ", "") == clean_text(title).replace(" ", ""):
+        return False
+
+    return True
+
+
+# ============================================================
+# HTTP 请求
+# ============================================================
+
+def request_url(url, purpose="网页"):
     for attempt in range(1, RETRY_TIMES + 1):
+
         try:
             response = session.get(
                 url,
-                headers=headers,
                 timeout=30,
                 allow_redirects=True
             )
 
             logging.info(
-                "HTTP %s | %s | %s 字节",
+                "%s请求 | HTTP %s | %s 字节 | %s",
+                purpose,
                 response.status_code,
-                url,
-                len(response.content)
+                len(response.content),
+                response.url
             )
 
             if response.status_code != 200:
-                time.sleep(2 * attempt)
+                logging.warning(
+                    "%s请求未成功：HTTP %s",
+                    purpose,
+                    response.status_code
+                )
                 continue
 
-            response.encoding = (
-                response.apparent_encoding or "utf-8"
-            )
-
-            soup = BeautifulSoup(
-                response.text,
-                "html.parser"
-            )
-
-            page_text = clean_text(
-                soup.get_text(" ", strip=True)
-            )
-
-            title = (
-                soup.title.get_text(" ", strip=True)
-                if soup.title else ""
-            )
-
-            logging.info("页面标题：%s", title)
-
-            if len(page_text) < 100:
-                logging.warning("页面内容过短")
+            if len(response.content) < 50:
+                logging.warning("%s响应内容过短", purpose)
                 continue
 
-            blocked = [
-                "access denied",
-                "request blocked",
-                "verify you are human",
-                "captcha",
-                "robot check",
-            ]
-
-            if any(
-                word in (title + page_text[:1500]).lower()
-                for word in blocked
-            ):
-                logging.warning("检测到拦截页面")
-                continue
-
-            return soup
+            return response
 
         except requests.RequestException as e:
-            logging.warning("请求异常：%s", e)
-
-        time.sleep(2 * attempt)
-
-    return None
-
-
-def valid_article(url):
-    parsed = urlparse(url)
-
-    if parsed.hostname not in (
-        "zh.cn.nikkei.com",
-        "cn.nikkei.com",
-        "elb-cn-nikkei-1177264504.ap-east-1.elb.amazonaws.com",
-    ):
-        return False
-
-    path = parsed.path.lower()
-
-    if not path.startswith("/china/"):
-        return False
-
-    if not path.endswith(".html"):
-        return False
-
-    filename = path.split("/")[-1]
-
-    return bool(re.search(r"\d{4,}", filename))
-
-
-# ============================================================
-# 日期处理
-# ============================================================
-
-def extract_date(value):
-    if not value:
-        return None
-
-    patterns = [
-        r"(20\d{2})-(\d{1,2})-(\d{1,2})",
-        r"(20\d{2})/(\d{1,2})/(\d{1,2})",
-        r"(20\d{2})(\d{2})(\d{2})",
-    ]
-
-    for pattern in patterns:
-        match = re.search(pattern, value)
-
-        if not match:
-            continue
-
-        try:
-            y, m, d = map(int, match.groups())
-
-            return datetime(
-                y, m, d,
-                tzinfo=timezone.utc
+            logging.warning(
+                "%s请求异常（%s/%s）：%s",
+                purpose,
+                attempt,
+                RETRY_TIMES,
+                e
             )
-        except ValueError:
-            pass
 
-    return None
-
-
-def date_from_url(url):
-    match = re.search(
-        r"/\d+-(20\d{2}-\d{2}-\d{2})",
-        url
-    )
-
-    if match:
-        return extract_date(match.group(1))
+        if attempt < RETRY_TIMES:
+            time.sleep(2 * attempt)
 
     return None
 
 
 # ============================================================
-# 解析新闻栏目
+# 读取官方 RSS
 # ============================================================
 
-def extract_items(soup, source):
-    results = []
-    seen = set()
+def parse_official_rss(content):
+    try:
+        root = ET.fromstring(content)
+    except ET.ParseError as e:
+        logging.warning("RSS XML 解析失败：%s", e)
+        return []
 
-    anchors = soup.select("dt a[href]")
+    items = []
 
-    logging.info(
-        "dt a 新闻链接数量：%s",
-        len(anchors)
-    )
-
-    if not anchors:
-        logging.warning("没有找到 dt a，检查页面结构")
-
-        anchors = soup.find_all(
-            "a",
-            href=True
-        )
-
-    for anchor in anchors:
-        original_url = urljoin(
-            source["base"],
-            anchor.get("href", "")
-        )
-
-        if not valid_article(original_url):
+    for node in root.iter():
+        if local_name(node) != "item":
             continue
-
-        parsed = urlparse(original_url)
-
-        # RSS 中保留日经中文网正式文章地址
-        canonical_link = (
-            source["canonical"] + parsed.path
-        )
 
         title = clean_text(
-            anchor.get_text(" ", strip=True)
+            child_text(node, ["title"])
         )
 
-        if len(title) < 5:
+        link = clean_text(
+            child_text(node, ["link"])
+        )
+
+        description = clean_text(
+            child_text(node, ["description", "summary"])
+        )
+
+        pub_date = child_text(
+            node,
+            ["pubDate", "published", "updated", "date"]
+        )
+
+        if not title or not link:
             continue
 
-        if canonical_link in seen:
+        link = urljoin(
+            "https://zh.cn.nikkei.com/",
+            link
+        )
+
+        parsed = urlparse(link)
+
+        if parsed.scheme not in ("http", "https"):
             continue
 
-        seen.add(canonical_link)
+        if not parsed.netloc.endswith("nikkei.com"):
+            continue
 
-        results.append({
+        items.append({
             "title": title,
-            "link": canonical_link,
-            "fetch_url": original_url,
-            "published": date_from_url(original_url),
+            "link": link,
+            "rss_summary": description,
+            "published": parse_date(pub_date),
         })
 
-    return results
+    return items
 
 
-# ============================================================
-# 直接测试栏目入口
-# ============================================================
+def fetch_official_rss():
+    for rss_url in RSS_URLS:
 
-def fetch_category():
-    errors = []
+        logging.info("=" * 60)
+        logging.info("尝试官方 RSS：%s", rss_url)
 
-    for source in SOURCES:
-        logging.info("=" * 65)
-        logging.info("测试入口：%s", source["name"])
-        logging.info("地址：%s", source["base"])
-
-        all_items = []
-        seen = set()
-        success = False
-
-        for page in range(MAX_PAGES):
-            if page == 0:
-                url = source["base"] + CATEGORY_PATH
-            else:
-                url = (
-                    source["base"]
-                    + CATEGORY_PATH
-                    + "?start="
-                    + str(page * 20)
-                )
-
-            logging.info(
-                "直接请求中国栏目第 %s 页",
-                page + 1
-            )
-
-            soup = request_page(url)
-
-            if soup is None:
-                errors.append(
-                    source["name"] + ": 页面访问失败"
-                )
-
-                if page == 0:
-                    break
-
-                continue
-
-            items = extract_items(soup, source)
-
-            logging.info(
-                "本页识别文章：%s",
-                len(items)
-            )
-
-            for item in items:
-                if item["link"] in seen:
-                    continue
-
-                seen.add(item["link"])
-                all_items.append(item)
-
-            if items:
-                success = True
-
-            if len(all_items) >= MAX_ITEMS:
-                break
-
-            if not items:
-                break
-
-            time.sleep(2)
-
-        if success and all_items:
-            logging.info(
-                "入口成功：%s，共找到 %s 篇新闻",
-                source["name"],
-                len(all_items)
-            )
-
-            return (
-                all_items[:MAX_ITEMS],
-                source
-            )
-
-        logging.warning(
-            "%s 未能获取新闻",
-            source["name"]
+        response = request_url(
+            rss_url,
+            "官方 RSS"
         )
 
+        if response is None:
+            continue
+
+        items = parse_official_rss(
+            response.content
+        )
+
+        if not items:
+            logging.warning(
+                "该地址没有解析到有效 RSS 条目"
+            )
+            continue
+
+        logging.info(
+            "官方 RSS 获取成功：%s 篇",
+            len(items)
+        )
+
+        for item in items[:5]:
+            logging.info(
+                "RSS 条目：%s",
+                item["title"]
+            )
+
+        return items[:MAX_ITEMS], rss_url
+
     raise RuntimeError(
-        "所有入口均未成功。诊断结果：" + "；".join(errors)
+        "所有日经中文网官方 RSS 地址均无法取得有效新闻"
     )
 
 
 # ============================================================
-# 原生摘要
+# 文章网页摘要提取
 # ============================================================
 
 def extract_native_summary(soup):
-    for attr, value in [
+    """
+    优先读取文章网页自己的摘要或导语。
+    """
+
+    meta_selectors = [
         ("property", "og:description"),
         ("name", "description"),
         ("name", "twitter:description"),
-    ]:
+    ]
+
+    for attr, value in meta_selectors:
+
         node = soup.find(
             "meta",
             attrs={attr: value}
@@ -396,20 +310,22 @@ def extract_native_summary(soup):
                 node.get("content", "")
             )
 
-            if len(summary) >= 25:
+            if usable_summary(summary):
                 return summary
 
-    selectors = [
-        ".item-page .introtext",
-        ".article-intro",
+    intro_selectors = [
         ".introtext",
+        ".article-intro",
         ".article__intro",
         ".article-introtext",
         ".itemIntroText",
         ".lead",
+        ".article-lead",
+        ".item-page .introtext",
     ]
 
-    for selector in selectors:
+    for selector in intro_selectors:
+
         node = soup.select_one(selector)
 
         if node:
@@ -417,37 +333,44 @@ def extract_native_summary(soup):
                 node.get_text(" ", strip=True)
             )
 
-            if len(summary) >= 25:
+            if usable_summary(summary):
                 return summary
 
     return ""
 
 
 # ============================================================
-# 文章正文
+# 文章正文提取
 # ============================================================
 
-def extract_body(soup):
-    # 日经简化版页面的正文容器
-    container = soup.select_one("#contentDiv")
+def extract_article_body(soup):
+    """
+    日经中文网文章正文优先尝试 #contentDiv。
+    """
 
-    if container is None:
-        selectors = [
-            ".item-page",
-            ".article-content",
-            ".articleBody",
-            ".article-body",
-            ".itemFullText",
-            "#content",
-            "main",
-        ]
+    selectors = [
+        "#contentDiv",
+        ".item-page",
+        ".article-content",
+        ".articleBody",
+        ".article-body",
+        ".itemFullText",
+        "article",
+        "main",
+    ]
 
-        for selector in selectors:
-            node = soup.select_one(selector)
+    container = None
 
-            if node and len(
-                clean_text(node.get_text(" ", strip=True))
-            ) > 150:
+    for selector in selectors:
+
+        node = soup.select_one(selector)
+
+        if node:
+            text = clean_text(
+                node.get_text(" ", strip=True)
+            )
+
+            if len(text) > 150:
                 container = node
                 break
 
@@ -455,9 +378,10 @@ def extract_body(soup):
         container = soup.body or soup
 
     for node in container.select(
-        "script,style,nav,header,footer,aside,"
-        ".related,.recommend,.share,.breadcrumb,"
-        ".pagination,.tags,.article-info"
+        "script, style, nav, header, footer, aside, "
+        ".related, .recommend, .share, .breadcrumb, "
+        ".pagination, .tags, .article-info, "
+        ".social, .advertisement"
     ):
         node.decompose()
 
@@ -465,6 +389,7 @@ def extract_body(soup):
     seen = set()
 
     for node in container.find_all("p"):
+
         text = clean_text(
             node.get_text(" ", strip=True)
         )
@@ -475,23 +400,31 @@ def extract_body(soup):
         if text in seen:
             continue
 
-        if any(word in text for word in [
+        seen.add(text)
+
+        excluded_words = [
             "请登录",
-            "免费注册",
             "免費註冊",
+            "免费注册",
+            "欢迎注册日经中文网",
+            "歡迎註冊日經中文網",
             "版权所有",
             "RSS订阅",
-            "欢迎注册日经中文网",
-        ]):
+        ]
+
+        if any(word in text for word in excluded_words):
             continue
 
-        seen.add(text)
         paragraphs.append(text)
 
     return paragraphs
 
 
-def make_summary(paragraphs):
+def make_fallback_summary(paragraphs):
+    """
+    没有原生摘要时，根据正文多个段落概括主要内容。
+    """
+
     if not paragraphs:
         return ""
 
@@ -499,6 +432,12 @@ def make_summary(paragraphs):
     total = 0
 
     for paragraph in paragraphs:
+
+        paragraph = clean_text(paragraph)
+
+        if len(paragraph) < 30:
+            continue
+
         selected.append(paragraph)
         total += len(paragraph)
 
@@ -510,13 +449,11 @@ def make_summary(paragraphs):
     if len(summary) > 700:
         summary = summary[:700]
 
-        stops = [
+        last_stop = max(
             summary.rfind("。"),
             summary.rfind("！"),
             summary.rfind("？"),
-        ]
-
-        last_stop = max(stops)
+        )
 
         if last_stop >= 150:
             summary = summary[:last_stop + 1]
@@ -525,108 +462,153 @@ def make_summary(paragraphs):
 
 
 # ============================================================
-# 文章发布时间
+# 单篇文章处理
 # ============================================================
 
-def extract_published(soup, fallback):
-    for attr, value in [
-        ("property", "article:published_time"),
-        ("name", "datePublished"),
-        ("itemprop", "datePublished"),
-        ("name", "pubdate"),
-    ]:
-        node = soup.find(
-            "meta",
-            attrs={attr: value}
-        )
+def make_print_url(url):
+    parsed = urlparse(url)
 
-        if not node:
+    params = parse_qs(parsed.query)
+    params["print"] = ["1"]
+
+    return urlunparse((
+        parsed.scheme,
+        parsed.netloc,
+        parsed.path,
+        parsed.params,
+        urlencode(params, doseq=True),
+        ""
+    ))
+
+
+def fetch_article_page(url):
+    """
+    优先访问日经文章打印版，再尝试普通文章页。
+    """
+
+    candidates = [
+        make_print_url(url),
+        url,
+    ]
+
+    tried = set()
+
+    for candidate in candidates:
+
+        if candidate in tried:
             continue
 
-        date_value = node.get("content", "")
+        tried.add(candidate)
 
-        try:
-            dt = datetime.fromisoformat(
-                date_value.replace("Z", "+00:00")
-            )
-
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-
-            return dt
-
-        except Exception:
-            parsed = extract_date(date_value)
-
-            if parsed:
-                return parsed
-
-    node = soup.find("time")
-
-    if node:
-        value = (
-            node.get("datetime", "")
-            or node.get_text(" ", strip=True)
+        response = request_url(
+            candidate,
+            "文章页面"
         )
 
-        parsed = extract_date(value)
+        if response is None:
+            continue
 
-        if parsed:
-            return parsed
+        response.encoding = (
+            response.apparent_encoding or "utf-8"
+        )
 
-    return fallback or datetime.now(timezone.utc)
+        soup = BeautifulSoup(
+            response.text,
+            "html.parser"
+        )
+
+        text = clean_text(
+            soup.get_text(" ", strip=True)
+        )
+
+        if len(text) < 100:
+            continue
+
+        return soup
+
+    return None
 
 
-# ============================================================
-# 读取文章
-# ============================================================
+def build_item(item, index, total):
+    title = item["title"]
+    link = item["link"]
 
-def build_item(item, source):
-    logging.info("处理文章：%s", item["title"])
-
-    parsed = urlparse(item["fetch_url"])
-
-    # 统一使用成功的栏目入口主机抓取文章
-    detail_url = source["base"] + parsed.path + "?print=1"
-
-    soup = request_page(detail_url)
+    logging.info("-" * 60)
+    logging.info(
+        "处理第 %s/%s 篇：%s",
+        index,
+        total,
+        title
+    )
 
     summary = ""
-    published = item.get("published")
+    soup = fetch_article_page(link)
 
     if soup:
+
+        # 第一优先级：文章网页原生摘要
         summary = extract_native_summary(soup)
 
         if summary:
-            logging.info("摘要来源：网页原生摘要")
-        else:
-            paragraphs = extract_body(soup)
+            logging.info("摘要来源：文章网页原生摘要")
 
-            summary = make_summary(paragraphs)
+        # 第二优先级：官方 RSS 自带导语
+        if not summary and usable_summary(
+            item.get("rss_summary", ""),
+            title
+        ):
+            summary = clean_text(
+                item["rss_summary"]
+            )
+            logging.info("摘要来源：官方 RSS 原生导语")
+
+        # 第三优先级：正文多个段落概括
+        if not summary:
+
+            logging.info(
+                "网页没有可用摘要，尝试从正文概括"
+            )
+
+            paragraphs = extract_article_body(soup)
+
+            summary = make_fallback_summary(
+                paragraphs
+            )
 
             if summary:
-                logging.info("摘要来源：正文多个段落概括")
-            else:
-                logging.warning("正文提取失败")
+                logging.info(
+                    "摘要来源：正文多个段落概括"
+                )
 
-        published = extract_published(
-            soup,
-            published
+    else:
+        logging.warning(
+            "文章网页无法访问，使用官方 RSS 导语"
         )
 
+        if usable_summary(
+            item.get("rss_summary", ""),
+            title
+        ):
+            summary = clean_text(
+                item["rss_summary"]
+            )
+
     if not summary:
-        summary = item["title"]
+        summary = title
+        logging.warning(
+            "未能取得摘要，暂时使用新闻标题"
+        )
 
     return {
-        "title": item["title"],
-        "link": item["link"],
+        "title": title,
+        "link": link,
         "description": summary,
-        "published": published or datetime.now(timezone.utc),
+        "published": item["published"],
     }
 
 
 # ============================================================
-# RSS 生成
+# RSS 输出
 # ============================================================
 
 def add_text(parent, tag, value):
@@ -635,7 +617,7 @@ def add_text(parent, tag, value):
     return node
 
 
-def write_rss(items):
+def write_rss(items, source_url):
     rss = ET.Element(
         "rss",
         {
@@ -649,19 +631,19 @@ def write_rss(items):
     add_text(
         channel,
         "title",
-        "日经中文网 - 中国"
+        "日经中文网 - 官方 RSS 摘要增强版"
     )
 
     add_text(
         channel,
         "link",
-        CANONICAL_URL + CATEGORY_PATH
+        "https://zh.cn.nikkei.com/"
     )
 
     add_text(
         channel,
         "description",
-        "日本经济新闻中文版：中国栏目最新新闻"
+        "基于日经中文网官方 RSS，补充新闻文章摘要"
     )
 
     add_text(channel, "language", "zh-TW")
@@ -669,7 +651,7 @@ def write_rss(items):
     add_text(
         channel,
         "generator",
-        "GitHub Actions Nikkei China RSS"
+        "GitHub Actions Nikkei RSS"
     )
 
     add_text(
@@ -679,6 +661,7 @@ def write_rss(items):
     )
 
     for item in items:
+
         node = ET.SubElement(channel, "item")
 
         add_text(node, "title", item["title"])
@@ -693,7 +676,12 @@ def write_rss(items):
         )
 
     tree = ET.ElementTree(rss)
-    ET.indent(tree, space="  ")
+
+    ET.indent(
+        tree,
+        space="  ",
+        level=0
+    )
 
     tree.write(
         FEED_FILE,
@@ -701,8 +689,11 @@ def write_rss(items):
         xml_declaration=True
     )
 
-    logging.info("RSS 文件生成成功")
+    logging.info("=" * 60)
+    logging.info("RSS 文件生成成功：%s", FEED_FILE)
     logging.info("最终新闻数量：%s", len(items))
+    logging.info("官方来源：%s", source_url)
+    logging.info("=" * 60)
 
 
 # ============================================================
@@ -710,24 +701,37 @@ def write_rss(items):
 # ============================================================
 
 def main():
+
     logging.info("=" * 65)
-    logging.info("日经中文网中国栏目 RSS")
-    logging.info("方案：直接栏目入口 + AWS 备用入口")
+    logging.info("日经中文网官方 RSS 摘要增强程序")
+    logging.info("读取官方 RSS，不再抓取栏目列表")
     logging.info("=" * 65)
 
-    all_items, source = fetch_category()
+    # 第一步：读取官方 RSS
+    source_items, source_url = fetch_official_rss()
 
-    final_items = []
-
-    for index, item in enumerate(all_items, 1):
-        logging.info(
-            "处理第 %s/%s 篇",
-            index,
-            len(all_items)
+    if not source_items:
+        raise RuntimeError(
+            "官方 RSS 没有新闻条目，不生成空 RSS"
         )
 
+    logging.info(
+        "官方 RSS 共取得 %s 篇新闻",
+        len(source_items)
+    )
+
+    # 第二步：逐篇补充摘要
+    final_items = []
+
+    for index, item in enumerate(source_items, 1):
+
         try:
-            result = build_item(item, source)
+            result = build_item(
+                item,
+                index,
+                len(source_items)
+            )
+
             final_items.append(result)
 
         except Exception:
@@ -736,28 +740,33 @@ def main():
                 item["title"]
             )
 
+            # 单篇处理失败时仍保留 RSS 原始信息
+            description = item.get("rss_summary", "")
+
+            if not usable_summary(description, item["title"]):
+                description = item["title"]
+
             final_items.append({
                 "title": item["title"],
                 "link": item["link"],
-                "description": item["title"],
-                "published": (
-                    item.get("published")
-                    or datetime.now(timezone.utc)
-                ),
+                "description": clean_text(description),
+                "published": item["published"],
             })
 
         time.sleep(REQUEST_DELAY)
 
     if not final_items:
-        raise RuntimeError("没有生成有效新闻")
+        raise RuntimeError(
+            "没有生成有效新闻，不覆盖原有 RSS"
+        )
 
-    write_rss(final_items)
+    # 第三步：输出自己的 RSS
+    write_rss(
+        final_items,
+        source_url
+    )
 
-    logging.info("=" * 65)
-    logging.info("RSS 制作完成")
-    logging.info("使用入口：%s", source["name"])
-    logging.info("新闻数量：%s", len(final_items))
-    logging.info("=" * 65)
+    logging.info("日经中文网 RSS 摘要增强完成")
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@
     <description>日本经济新闻中文版：中国栏目最新新闻</description>
     <language>zh-TW</language>
     <generator>GitHub Actions Nikkei RSS</generator>
-    <lastBuildDate>Tue, 08 Dec 2026 20:37:49 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 21:35:26 +0000</lastBuildDate>
     <item>
       <title>中国股市“国家队”动向将更难追踪？</title>
       <link>https://zh.cn.nikkei.com/china/cfinancial/64965-2026-12-03-10-28-28.html</link>
@@ -106,6 +106,13 @@
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
+      <title>中国商务部反对美国新关税方案</title>
+      <link>https://zh.cn.nikkei.com/china/ceconomy/64882-2026-11-27-08-39-37.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ceconomy/64882-2026-11-27-08-39-37.html</guid>
+      <description>中国商务部新闻发言人何亚东：美方301调查是典型的单边主义行为，严重破坏国际经济秩序…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>希音与美国政府达成和解协议，支付1亿美元</title>
       <link>https://zh.cn.nikkei.com/china/ccompany/64887-2026-11-27-09-46-58.html</link>
       <guid>https://zh.cn.nikkei.com/china/ccompany/64887-2026-11-27-09-46-58.html</guid>
@@ -155,11 +162,11 @@
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>俄高官称美中俄领导人正在准备联合声明</title>
-      <link>https://zh.cn.nikkei.com/china/cpolicssociety/64758-2026-11-17-15-04-20.html</link>
-      <guid>https://zh.cn.nikkei.com/china/cpolicssociety/64758-2026-11-17-15-04-20.html</guid>
-      <description>俄罗斯总统助理乌沙科夫说明称，如果未能发表联合声明，三国领导人将分别对会谈作出评价…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
+      <title>阿里半导体部门平头哥向港交所提交上市申请</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64680-2026-11-11-09-52-41.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64680-2026-11-11-09-52-41.html</guid>
+      <description>平头哥9月非公开递交了IPO申请。新股发行数量、上市后阿里巴巴持股比例等细节尚未确定…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>中国贸易顺差连续两年超过1万亿美元</title>
@@ -209,13 +216,6 @@
       <guid>https://zh.cn.nikkei.com/china/ccompany/64605-2026-11-05-09-03-45.html</guid>
       <description>还将提供家庭充电设备安装施工咨询，以推动自家EV在日本的销量增长…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>关税逆风正让Temu和SHEIN流失用户</title>
-      <link>https://zh.cn.nikkei.com/china/ccompany/64592-2026-11-04-09-46-03.html</link>
-      <guid>https://zh.cn.nikkei.com/china/ccompany/64592-2026-11-04-09-46-03.html</guid>
-      <description>美国调查公司的数据显示，Temu在10月的月活跃用户数（MAU）同比下降18%，已连续5个月下滑。SHEIN也从7月起开始出现下降趋势…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
-      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>

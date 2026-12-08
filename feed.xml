@@ -1,79 +1,80 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss version="2.0">
   <channel>
-    <title>日经中文网 RSS</title>
-    <link>https://cn.nikkei.com/</link>
-    <description>日经中文网新闻及经济、产业、国际报道</description>
-    <language>zh-cn</language>
+    <title>日经中文网 - 官方 RSS 摘要增强版</title>
+    <link>https://zh.cn.nikkei.com/</link>
+    <description>读取日经中文网官方 RSS，并为新闻条目补充摘要</description>
+    <language>zh-TW</language>
+    <lastBuildDate>Tue, 08 Dec 2026 13:41:41 +0000</lastBuildDate>
     <item>
-      <title>高市被选为福布斯全球最具影响力女性榜首</title>
-      <link>http://cn.nikkei.com/politicsaeconomy/politicsasociety/65013-2026-12-08-09-32-13.html</link>
-      <guid isPermaLink="true">http://cn.nikkei.com/politicsaeconomy/politicsasociety/65013-2026-12-08-09-32-13.html</guid>
+      <title>日本实际工资连续10个月同比增长</title>
+      <link>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65025-2026-12-08-14-10-16.html</link>
+      <guid>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65025-2026-12-08-14-10-16.html</guid>
       <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
-      <pubDate>Tue, 08 Dec 2026 12:22:50 +0000</pubDate>
-    </item>
-    <item>
-      <title>中国2027年经济方针：引领新一轮科技革命</title>
-      <link>http://cn.nikkei.com/china/ceconomy/65014-2026-12-08-09-42-30.html</link>
-      <guid isPermaLink="true">http://cn.nikkei.com/china/ceconomy/65014-2026-12-08-09-42-30.html</guid>
-      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
-      <pubDate>Tue, 08 Dec 2026 12:22:49 +0000</pubDate>
-    </item>
-    <item>
-      <title>《别班》电影版上映3天票房创日本史上最高</title>
-      <link>http://cn.nikkei.com/politicsaeconomy/politicsasociety/65015-2026-12-08-09-33-58.html</link>
-      <guid isPermaLink="true">http://cn.nikkei.com/politicsaeconomy/politicsasociety/65015-2026-12-08-09-33-58.html</guid>
-      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
-      <pubDate>Tue, 08 Dec 2026 12:22:48 +0000</pubDate>
-    </item>
-    <item>
-      <title>“熊猫债”在亚洲新兴国扩容,降低美元依赖</title>
-      <link>http://cn.nikkei.com/china/cfinancial/65016-2026-12-08-09-26-13.html</link>
-      <guid isPermaLink="true">http://cn.nikkei.com/china/cfinancial/65016-2026-12-08-09-26-13.html</guid>
-      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
-      <pubDate>Tue, 08 Dec 2026 12:22:47 +0000</pubDate>
-    </item>
-    <item>
-      <title>日企开发出0.02秒内控制900公里外工厂的技术</title>
-      <link>http://cn.nikkei.com/industry/scienceatechnology/65017-2026-12-08-10-11-56.html</link>
-      <guid isPermaLink="true">http://cn.nikkei.com/industry/scienceatechnology/65017-2026-12-08-10-11-56.html</guid>
-      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
-      <pubDate>Tue, 08 Dec 2026 12:22:47 +0000</pubDate>
-    </item>
-    <item>
-      <title>英伟达高管：事先与中企协商了H200的出口条件</title>
-      <link>http://cn.nikkei.com/politicsaeconomy/investtrade/65018-2026-12-08-13-00-27.html</link>
-      <guid isPermaLink="true">http://cn.nikkei.com/politicsaeconomy/investtrade/65018-2026-12-08-13-00-27.html</guid>
-      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
-      <pubDate>Tue, 08 Dec 2026 12:22:46 +0000</pubDate>
-    </item>
-    <item>
-      <title>中国11月出口增长30.2%，连涨13个月</title>
-      <link>http://cn.nikkei.com/china/ceconomy/65019-2026-12-08-13-02-55.html</link>
-      <guid isPermaLink="true">http://cn.nikkei.com/china/ceconomy/65019-2026-12-08-13-02-55.html</guid>
-      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
-      <pubDate>Tue, 08 Dec 2026 12:22:46 +0000</pubDate>
-    </item>
-    <item>
-      <title>毛宁：中国没有所谓的“仇日教育”</title>
-      <link>http://cn.nikkei.com/politicsaeconomy/politicsasociety/65021-2026-12-08-13-17-25.html</link>
-      <guid isPermaLink="true">http://cn.nikkei.com/politicsaeconomy/politicsasociety/65021-2026-12-08-13-17-25.html</guid>
-      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
-      <pubDate>Tue, 08 Dec 2026 12:22:45 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 13:41:16 +0000</pubDate>
     </item>
     <item>
       <title>中国首次展示人形机器人士兵</title>
-      <link>http://cn.nikkei.com/china/cpolicssociety/65024-2026-12-08-13-46-39.html</link>
-      <guid isPermaLink="true">http://cn.nikkei.com/china/cpolicssociety/65024-2026-12-08-13-46-39.html</guid>
+      <link>http://zh.cn.nikkei.com/china/cpolicssociety/65024-2026-12-08-13-46-39.html</link>
+      <guid>http://zh.cn.nikkei.com/china/cpolicssociety/65024-2026-12-08-13-46-39.html</guid>
       <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
-      <pubDate>Tue, 08 Dec 2026 12:22:44 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 13:41:16 +0000</pubDate>
     </item>
     <item>
-      <title>日本实际工资连续10个月同比增长</title>
-      <link>http://cn.nikkei.com/politicsaeconomy/politicsasociety/65025-2026-12-08-14-10-16.html</link>
-      <guid isPermaLink="true">http://cn.nikkei.com/politicsaeconomy/politicsasociety/65025-2026-12-08-14-10-16.html</guid>
+      <title>毛宁：中国没有所谓的“仇日教育”</title>
+      <link>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65021-2026-12-08-13-17-25.html</link>
+      <guid>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65021-2026-12-08-13-17-25.html</guid>
       <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
-      <pubDate>Tue, 08 Dec 2026 12:22:44 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 13:41:16 +0000</pubDate>
+    </item>
+    <item>
+      <title>中国11月出口增长30.2%，连涨13个月</title>
+      <link>http://zh.cn.nikkei.com/china/ceconomy/65019-2026-12-08-13-02-55.html</link>
+      <guid>http://zh.cn.nikkei.com/china/ceconomy/65019-2026-12-08-13-02-55.html</guid>
+      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
+      <pubDate>Tue, 08 Dec 2026 13:41:16 +0000</pubDate>
+    </item>
+    <item>
+      <title>英伟达高管：事先与中企协商了H200的出口条件</title>
+      <link>http://zh.cn.nikkei.com/politicsaeconomy/investtrade/65018-2026-12-08-13-00-27.html</link>
+      <guid>http://zh.cn.nikkei.com/politicsaeconomy/investtrade/65018-2026-12-08-13-00-27.html</guid>
+      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
+      <pubDate>Tue, 08 Dec 2026 13:41:16 +0000</pubDate>
+    </item>
+    <item>
+      <title>日企开发出0.02秒内控制900公里外工厂的技术</title>
+      <link>http://zh.cn.nikkei.com/industry/scienceatechnology/65017-2026-12-08-10-11-56.html</link>
+      <guid>http://zh.cn.nikkei.com/industry/scienceatechnology/65017-2026-12-08-10-11-56.html</guid>
+      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
+      <pubDate>Tue, 08 Dec 2026 13:41:16 +0000</pubDate>
+    </item>
+    <item>
+      <title>“熊猫债”在亚洲新兴国扩容,降低美元依赖</title>
+      <link>http://zh.cn.nikkei.com/china/cfinancial/65016-2026-12-08-09-26-13.html</link>
+      <guid>http://zh.cn.nikkei.com/china/cfinancial/65016-2026-12-08-09-26-13.html</guid>
+      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
+      <pubDate>Tue, 08 Dec 2026 13:41:16 +0000</pubDate>
+    </item>
+    <item>
+      <title>《别班》电影版上映3天票房创日本史上最高</title>
+      <link>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65015-2026-12-08-09-33-58.html</link>
+      <guid>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65015-2026-12-08-09-33-58.html</guid>
+      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
+      <pubDate>Tue, 08 Dec 2026 13:41:16 +0000</pubDate>
+    </item>
+    <item>
+      <title>中国2027年经济方针：引领新一轮科技革命</title>
+      <link>http://zh.cn.nikkei.com/china/ceconomy/65014-2026-12-08-09-42-30.html</link>
+      <guid>http://zh.cn.nikkei.com/china/ceconomy/65014-2026-12-08-09-42-30.html</guid>
+      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
+      <pubDate>Tue, 08 Dec 2026 13:41:16 +0000</pubDate>
+    </item>
+    <item>
+      <title>高市被选为福布斯全球最具影响力女性榜首</title>
+      <link>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65013-2026-12-08-09-32-13.html</link>
+      <guid>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65013-2026-12-08-09-32-13.html</guid>
+      <description>日经中文网官方网站。日经中文网是日本经济新闻社的中文财经网站。提供日本、中国、欧美财经金融信息、商务、企业、高科技报道、评论和专栏。</description>
+      <pubDate>Tue, 08 Dec 2026 13:41:16 +0000</pubDate>
     </item>
   </channel>
 </rss>

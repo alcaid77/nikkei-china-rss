@@ -1,80 +1,221 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss version="2.0" xml:lang="zh-TW">
   <channel>
-    <title>日经中文网 - 官方 RSS 摘要增强版</title>
-    <link>https://zh.cn.nikkei.com/</link>
-    <description>读取日经中文网官方 RSS，并为新闻条目补充摘要</description>
+    <title>日经中文网 - 中国</title>
+    <link>https://zh.cn.nikkei.com/china.html</link>
+    <description>日本经济新闻中文版：中国栏目最新新闻</description>
     <language>zh-TW</language>
-    <lastBuildDate>Tue, 08 Dec 2026 13:46:07 +0000</lastBuildDate>
+    <generator>GitHub Actions Nikkei RSS</generator>
+    <lastBuildDate>Tue, 08 Dec 2026 13:58:47 +0000</lastBuildDate>
     <item>
-      <title>日本实际工资连续10个月同比增长</title>
-      <link>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65025-2026-12-08-14-10-16.html</link>
-      <guid>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65025-2026-12-08-14-10-16.html</guid>
-      <description>10月名义工资为31万699日元，约合人民币1.29万元。实际工资连增10个月……</description>
-      <pubDate>Tue, 08 Dec 2026 13:45:43 +0000</pubDate>
+      <title>中国股市“国家队”动向将更难追踪？</title>
+      <link>https://zh.cn.nikkei.com/china/cfinancial/64965-2026-12-03-10-28-28.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cfinancial/64965-2026-12-03-10-28-28.html</guid>
+      <description>市场参与者一直试图通过被认为由中国股市“国家队”买入的、追踪沪深300指数的ETF等交易动向，判断中国股市的未来走势。然而，这一稀缺线索可能突然消失。11月底，可实时追踪资金动向的数据披露突然停止…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>中国股市支柱易主？“国家队”转向科技股</title>
+      <link>https://zh.cn.nikkei.com/china/cfinancial/63328-2026-07-22-08-52-09.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cfinancial/63328-2026-07-22-08-52-09.html</guid>
+      <description>支撑中国股市的政府系资金“国家队”的投资方向正出现改变。半导体等科技企业在A股市场的地位持续提升。A股市值排名前20位中，中芯国际、寒武纪、海光信息等科技企业跻身…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>主动型ETF能否成为中国股市改革契机？</title>
+      <link>https://zh.cn.nikkei.com/china/cfinancial/64777-2026-11-20-05-00-15.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cfinancial/64777-2026-11-20-05-00-15.html</guid>
+      <description>“这是推动基金产品创新发展的重要举措，也将为市场引入更多增量资金”，中国内地市场首批“主动型ETF”将于11月下旬上市，中国证券监管部门寄望这一“国策”金融产品成为推动市场改革的契机，其前景如何呢？ 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>“股神”巴菲特因何在中国受到尊敬</title>
+      <link>https://zh.cn.nikkei.com/china/cfinancial/64962-2026-12-03-09-22-32.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cfinancial/64962-2026-12-03-09-22-32.html</guid>
+      <description>“（在公司发展早期获得巴菲特的信任）成为公司坚守技术创新、深耕产业发展的信心与动力”，曾获得巴菲特出资的比亚迪对其离世发表了这样的悼念评论。巴菲特一生中至少4次访问中国，并曾与4名中国投资者共进午餐…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>中国首次展示人形机器人士兵</title>
-      <link>http://zh.cn.nikkei.com/china/cpolicssociety/65024-2026-12-08-13-46-39.html</link>
-      <guid>http://zh.cn.nikkei.com/china/cpolicssociety/65024-2026-12-08-13-46-39.html</guid>
-      <description>身高约170厘米，重约70公斤，据称实用化还需要2至3年，也有观点认为人形机器人在战场上的优势并不突出……</description>
-      <pubDate>Tue, 08 Dec 2026 13:45:43 +0000</pubDate>
-    </item>
-    <item>
-      <title>毛宁：中国没有所谓的“仇日教育”</title>
-      <link>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65021-2026-12-08-13-17-25.html</link>
-      <guid>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65021-2026-12-08-13-17-25.html</guid>
-      <description>东京都知事小池百合子12月4日就该案称，中国“从早到晚都在播放抗日电影”……</description>
-      <pubDate>Tue, 08 Dec 2026 13:45:43 +0000</pubDate>
+      <link>https://zh.cn.nikkei.com/china/cpolicssociety/65024-2026-12-08-13-46-39.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cpolicssociety/65024-2026-12-08-13-46-39.html</guid>
+      <description>身高约170厘米，重约70公斤，据称实用化还需要2至3年，也有观点认为人形机器人在战场上的优势并不突出…… 在中国广东省珠海市举行的国际航空航天展上，国有军工企业中国兵器工业集团研发的军用人形机器人士兵原型机首次亮相。据称，未来将代替人类执行战场上的危险任务，可进行侦察、爆炸物处理和清除障碍物等作业。该公司表示实现实用化还需要2至3年。 据中国媒体报道，该机器人身高约170厘米，重约70公斤。它还在现场展示了“匍匐前进”动作：人形机器人如同摔倒般俯卧在地后，以左肘支撑身体匍匐前进；将右手持有的棒状物放在地面后，又在俯卧状态下后退。 不过，也出现了机器人行进方向似乎发生偏移、工作人员扶住其躯干调整位置，以及每次移动时头盔都会移位的场面。社交媒体上也有人认为，人形机器人在战场上的优势并不突出，此次展示或许是为了宣传企业。</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>中国11月出口增长30.2%，连涨13个月</title>
-      <link>http://zh.cn.nikkei.com/china/ceconomy/65019-2026-12-08-13-02-55.html</link>
-      <guid>http://zh.cn.nikkei.com/china/ceconomy/65019-2026-12-08-13-02-55.html</guid>
-      <description>从出口商品来看，个人电脑相关产品增长80%，包括纯电动汽车在内的汽车也增长50%……</description>
-      <pubDate>Tue, 08 Dec 2026 13:45:43 +0000</pubDate>
-    </item>
-    <item>
-      <title>英伟达高管：事先与中企协商了H200的出口条件</title>
-      <link>http://zh.cn.nikkei.com/politicsaeconomy/investtrade/65018-2026-12-08-13-00-27.html</link>
-      <guid>http://zh.cn.nikkei.com/politicsaeconomy/investtrade/65018-2026-12-08-13-00-27.html</guid>
-      <description>英伟达法务顾问蒂姆·泰特尔在非公开听证上表示：美国政府方面试图寻找中国客户能够接受的条件……</description>
-      <pubDate>Tue, 08 Dec 2026 13:45:43 +0000</pubDate>
-    </item>
-    <item>
-      <title>日企开发出0.02秒内控制900公里外工厂的技术</title>
-      <link>http://zh.cn.nikkei.com/industry/scienceatechnology/65017-2026-12-08-10-11-56.html</link>
-      <guid>http://zh.cn.nikkei.com/industry/scienceatechnology/65017-2026-12-08-10-11-56.html</guid>
-      <description>NTT与东芝将下一代通信基础设施IOWN的核心技术APN与东芝的云端控制设备相结合，实现了0.02秒以内的通信。如果能在云端对多个基地进行集中控制，就可以削减每个工厂原本所需的控制装置……</description>
-      <pubDate>Tue, 08 Dec 2026 13:45:43 +0000</pubDate>
+      <link>https://zh.cn.nikkei.com/china/ceconomy/65019-2026-12-08-13-02-55.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ceconomy/65019-2026-12-08-13-02-55.html</guid>
+      <description>从出口商品来看，个人电脑相关产品增长80%，包括纯电动汽车在内的汽车也增长50%…… 中国海关总署12月8日公布的11月贸易统计数据显示，按美元计价的出口额为4297亿美元同比增长30.2%。出口已连续13个月实现同比增长，增幅连续3个月超过30%。 11月出口增幅较10月的35.2%有所收窄。进口额为3121亿美元，同比增长41.8%，连续18个月实现同比增长。出口额减去进口额后的贸易顺差为1175亿美元。1至11月贸易顺差达1万1595亿美元，接近2025年全年的1万1800亿美元。 从出口商品来看，个人电脑相关产品增长80%，包括纯电动汽车（EV）在内的汽车也增长50%。受人工智能（AI）需求上升带动，集成电路增至2倍。稀土的出口数量低于上年同月。</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>“熊猫债”在亚洲新兴国扩容,降低美元依赖</title>
-      <link>http://zh.cn.nikkei.com/china/cfinancial/65016-2026-12-08-09-26-13.html</link>
-      <guid>http://zh.cn.nikkei.com/china/cfinancial/65016-2026-12-08-09-26-13.html</guid>
-      <description>过去，熊猫债主要被需要人民币开展中国业务的外国企业等用作融资工具。但随着中国利率走低，熊猫债也逐渐成为外国政府的融资渠道……</description>
-      <pubDate>Tue, 08 Dec 2026 13:45:43 +0000</pubDate>
-    </item>
-    <item>
-      <title>《别班》电影版上映3天票房创日本史上最高</title>
-      <link>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65015-2026-12-08-09-33-58.html</link>
-      <guid>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65015-2026-12-08-09-33-58.html</guid>
-      <description>“我想赶在被剧透之前看完”，12月4日的上映首日，东京千代田区电影院的显示屏上，电影《VIVANT》的场次仍接连标注着“售罄”。此前日本电影上映前三天的票房纪录由《剧场版〈鬼灭之刃〉无限城篇 第一章》保持……</description>
-      <pubDate>Tue, 08 Dec 2026 13:45:43 +0000</pubDate>
+      <link>https://zh.cn.nikkei.com/china/cfinancial/65016-2026-12-08-09-26-13.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cfinancial/65016-2026-12-08-09-26-13.html</guid>
+      <description>过去，熊猫债主要被需要人民币开展中国业务的外国企业等用作融资工具。但随着中国利率走低，熊猫债也逐渐成为外国政府的融资渠道…… 亚洲新兴经济体发行人民币计价债券“熊猫债”筹集政府资金的趋势正在扩大。由于中国利率处于较低水平，巴基斯坦、印度尼西亚等国在今年首次发行了熊猫债。各国希望将融资渠道拓展至美元以外的货币，以分散利率上升等风险。 “人民币计价债券的发行不会只有一次，今后还将继续发行”，巴基斯坦财政部长穆罕默德·奥朗泽布在接受《日本经济新闻》采访时表示。 巴基斯坦政府于5月首次发行熊猫债，筹集17.5亿元人民币。债券期限为3年，认购金额达到发行规模的5倍。在亚洲开发银行（ADB）和亚洲基础设施投资银行（AIIB）的支持与担保下，发行利率控制在2.5%。</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>中国2027年经济方针：引领新一轮科技革命</title>
-      <link>http://zh.cn.nikkei.com/china/ceconomy/65014-2026-12-08-09-42-30.html</link>
-      <guid>http://zh.cn.nikkei.com/china/ceconomy/65014-2026-12-08-09-42-30.html</guid>
-      <description>美国考虑到英伟达相关问题，进一步加强出口管制，试图堵住先进半导体通过第三国转口出口以及远程使用海外数据中心等渠道。中国则加快构建自主供应链，力争摆脱对美国的依赖……</description>
-      <pubDate>Tue, 08 Dec 2026 13:45:43 +0000</pubDate>
+      <link>https://zh.cn.nikkei.com/china/ceconomy/65014-2026-12-08-09-42-30.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ceconomy/65014-2026-12-08-09-42-30.html</guid>
+      <description>美国考虑到英伟达相关问题，进一步加强出口管制，试图堵住先进半导体通过第三国转口出口以及远程使用海外数据中心等渠道。中国则加快构建自主供应链，力争摆脱对美国的依赖…… 中国共产党12月7日召开中央政治局会议，讨论2027年经济政策等议题。会议强调，要“主动适应引领新一轮科技革命和产业变革”，重点涉及半导体和人工智能（AI）等领域。中国将加快先进技术研发。 据中国官方新华社报道，中央政治局会议由中共中央总书记、国家主席习近平主持召开。 中国推动技术研发，主要着眼于与美国的长期竞争。美国考虑到英伟达相关问题，进一步加强出口管制，试图堵住先进半导体通过第三国转口出口以及远程使用海外数据中心等渠道。中国则加快构建自主供应链，力争摆脱对美国的依赖。 会议表示，2027年将实施“更加积极且有效的财政政策”。与以往的表述相比，此次增加了“有效”一词，预计意在强调财政资金投入的实际效果。货币政策将继续保持“适度宽松”基调。与2026年一样，中国将维持加大财政支出和货币宽松力度的政策，以支撑经济增长。</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>高市被选为福布斯全球最具影响力女性榜首</title>
-      <link>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65013-2026-12-08-09-32-13.html</link>
-      <guid>http://zh.cn.nikkei.com/politicsaeconomy/politicsasociety/65013-2026-12-08-09-32-13.html</guid>
-      <description>高市的排名从去年的第3上升为第1。《福布斯》称其“作为日本首位女性首相在历史上留名”。该杂志还介绍称，高市拒绝撤回关于台湾有事“构成存亡危机事态”的国会答辩发言，“引起了东京和北京之间近年来最激烈的对立”……</description>
-      <pubDate>Tue, 08 Dec 2026 13:45:43 +0000</pubDate>
+      <title>中国饺子连锁袁记食品香港上市，将在东京开店</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/65008-2026-12-07-14-09-19.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/65008-2026-12-07-14-09-19.html</guid>
+      <description>该公司正加快海外的业务拓展。据称计划近期在东京开设日本首家门店…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>IMF分析称中国基础通胀转为负值</title>
+      <link>https://zh.cn.nikkei.com/china/ceconomy/64994-2026-12-07-09-18-28.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ceconomy/64994-2026-12-07-09-18-28.html</guid>
+      <description>分析认为中国2014至2018年的趋势通胀稳定在2%左右。在最近一次估算时点即2026年8月已转为负值…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>香港力争成为艺术品国际交易枢纽</title>
+      <link>https://zh.cn.nikkei.com/china/cpolicssociety/64919-2026-12-03-05-00-42.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cpolicssociety/64919-2026-12-03-05-00-42.html</guid>
+      <description>计划在香港国际机场附近建设艺术品仓库等设施，推进打造保管、展览和进出口据点。中国内地流向香港的资金正在加速增加，香港将此视为建设枢纽的良机…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>中国车在39国的份额超过日本车</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64816-2026-11-23-09-05-55.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64816-2026-11-23-09-05-55.html</guid>
+      <description>在可确认厂商销量的93个国家和地区中，中国汽车制造商的新车销售份额已在39个国家超过日本汽车制造商。目前日本车仍在54个国家和地区保持优势…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>中国6家AI企业营收是美国两企业1/10</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64644-2026-11-09-10-14-47.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64644-2026-11-09-10-14-47.html</guid>
+      <description>Anthropic和OpenAI的合计营业收入达到1050亿美元，而中国六家企业的合计仅为110亿美元。 中国AI在盈利上不及美国AI，相应地会控制开发成本…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>比亚迪7～9月全球销量升至第4位</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64885-2026-11-27-09-19-57.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64885-2026-11-27-09-19-57.html</guid>
+      <description>比亚迪7至9月全球销量同比增长19%至132万辆，首次在该季度升至全球第四，超过欧洲斯泰兰蒂斯和美国通用。与中国车企竞争的舞台正从中国国内扩展至海外…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>希音与美国政府达成和解协议，支付1亿美元</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64887-2026-11-27-09-46-58.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64887-2026-11-27-09-46-58.html</guid>
+      <description>美国联邦贸易委员会此前以希音不当筛选消费者商品评价等行为违反法律提起诉讼…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>小米“第三支柱”新能源汽车迎来曙光</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64868-2026-11-26-09-47-43.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64868-2026-11-26-09-47-43.html</guid>
+      <description>在中国10月售出的新能源汽车中，小米包揽同价位销量前3。智能手机业务因存储器价格飙升而陷入困境，小米正将汽车培育为继智能手机和家电之后的支柱业务…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>美国联邦地区法院裁定华为有罪</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64873-2026-11-26-13-14-57.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64873-2026-11-26-13-14-57.html</guid>
+      <description>在被控12项罪名中认定其中10项有罪。华为计划提起上诉…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>华为2025年专利收入增长30%</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64847-2026-11-25-09-16-09.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64847-2026-11-25-09-16-09.html</guid>
+      <description>华为2025年专利许可收入达到8亿美元。该公司共拥有8000多项AI相关专利…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>阿里要通过自研AI半导体降低美国出口管制影响</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64846-2026-11-25-09-04-56.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64846-2026-11-25-09-04-56.html</guid>
+      <description>中国电商巨头阿里巴巴集团正扩大在AI业务中使用自研半导体，已采用旗下平头哥设计的国产芯片训练下一代AI模型“千问”，以降低美国强化AI芯片出口管制的影响。 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>中国政府与进出口银行签署协议支持台商</title>
+      <link>https://zh.cn.nikkei.com/china/cpolicssociety/64835-2026-11-24-09-36-09.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cpolicssociety/64835-2026-11-24-09-36-09.html</guid>
+      <description>台湾事务办公室主任宋涛表示，协议为台商台企抢抓新发展机遇、融入新发展格局、参与高质量发展和共建“一带一路”提供支持…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>办APEC的深圳是个怎样的城市？</title>
+      <link>https://zh.cn.nikkei.com/china/cpolicssociety/64753-2026-11-18-05-00-05.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cpolicssociety/64753-2026-11-18-05-00-05.html</guid>
+      <description>华为、比亚迪等世界知名大企业的总部设在深圳，形成了汇聚相关产业的高科技供应链。GDP全国第三，仅次于上海和北京。人口1824万，平均年龄为32.5岁，居民中超过6成没有深圳户籍…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>俄高官称美中俄领导人正在准备联合声明</title>
+      <link>https://zh.cn.nikkei.com/china/cpolicssociety/64758-2026-11-17-15-04-20.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cpolicssociety/64758-2026-11-17-15-04-20.html</guid>
+      <description>俄罗斯总统助理乌沙科夫说明称，如果未能发表联合声明，三国领导人将分别对会谈作出评价…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>中国贸易顺差连续两年超过1万亿美元</title>
+      <link>https://zh.cn.nikkei.com/china/ceconomy/64672-2026-11-10-15-40-39.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ceconomy/64672-2026-11-10-15-40-39.html</guid>
+      <description>受日本首相高市早苗就“台湾有事”讲话影响，在双边关系恶化的背景下，中国对日本出口增长10%。从整体出口的品类来看，集成电路出口额达到上年同期的两倍以上。较上年出口减少的是稀土…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>中国10月CPI上涨0.7%，食品价格下跌</title>
+      <link>https://zh.cn.nikkei.com/china/ceconomy/64658-2026-11-10-09-27-37.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ceconomy/64658-2026-11-10-09-27-37.html</guid>
+      <description>10月国庆假期带来的旅游需求对物价形成支撑，但食品价格下跌，拖累整体物价…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>中日企业在重庆举办养老产业交流展</title>
+      <link>https://zh.cn.nikkei.com/china/cpolicssociety/64657-2026-11-10-09-25-44.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cpolicssociety/64657-2026-11-10-09-25-44.html</guid>
+      <description>日本贸易振兴机构组织了10家日本企业参展，向到场观众销售老年人护理用品及食品等…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>蜜雪冰城持续关店，薄利多销模式遇阻</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64653-2026-11-10-09-18-30.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64653-2026-11-10-09-18-30.html</guid>
+      <description>10月上旬，蜜雪冰城香港首店的招牌突然被拆除，店内设备也被搬走。首店终止营业一事引发广泛关注。与竞争对手相比，蜜雪冰城的增长乏力尤为突出…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>中国连续24个月增加黄金储备</title>
+      <link>https://zh.cn.nikkei.com/china/cfinancial/64651-2026-11-09-14-07-30.html</link>
+      <guid>https://zh.cn.nikkei.com/china/cfinancial/64651-2026-11-09-14-07-30.html</guid>
+      <description>连续24个月增持，刷新了有可比数据的1999年12月以来的最长纪录…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>广交会成交额增长4%，欧美采购商增加</title>
+      <link>https://zh.cn.nikkei.com/china/ceconomy/64641-2026-11-09-08-55-42.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ceconomy/64641-2026-11-09-08-55-42.html</guid>
+      <description>分地区来看，来自欧盟成员国的采购商增加38%，来自美国的采购商增加22%…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>比亚迪将在日本Kojima电器展示轻EV"RACCO"</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64605-2026-11-05-09-03-45.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64605-2026-11-05-09-03-45.html</guid>
+      <description>还将提供家庭充电设备安装施工咨询，以推动自家EV在日本的销量增长…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>关税逆风正让Temu和SHEIN流失用户</title>
+      <link>https://zh.cn.nikkei.com/china/ccompany/64592-2026-11-04-09-46-03.html</link>
+      <guid>https://zh.cn.nikkei.com/china/ccompany/64592-2026-11-04-09-46-03.html</guid>
+      <description>美国调查公司的数据显示，Temu在10月的月活跃用户数（MAU）同比下降18%，已连续5个月下滑。SHEIN也从7月起开始出现下降趋势…… 如果您还不是日经中文网会员，请点击 此处 ，进行会员 免费 注册。 © Nikkei Inc. All rights reserved./ 日本经济新闻社知识产权所有 未经许可不得转载</description>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
